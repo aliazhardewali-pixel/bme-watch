@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>UoD × THM Biomedical Engineering — Interactive</title>
+  <meta name="description" content="Interactive watchOS-style hub for the Department of Biomedical Engineering, University of Duhok, in collaboration with THM Germany." />
+  <link rel="icon" href="https://uod.ac/static/images/favicon.ico" type="image/x-icon" />
+  <link rel="stylesheet" href="watch.css" />
+</head>
+<body>
+
+  <!-- ===== Splash ===== -->
+  <div class="splash" id="splash">
+    <div class="splash-logos">
+      <img class="splash-logo" src="https://uod.ac/static/images/uod-logo-blue.png" alt="University of Duhok"
+           onerror="this.style.display='none'" />
+      <span class="splash-x">×</span>
+      <img class="splash-logo splash-thm" src="https://www.thm.de/_thm/logos/thm.svg" alt="THM — Technische Hochschule Mittelhessen"
+           onerror="this.onerror=null; this.src='https://uod.ac/media/images/logo-thm.width-500.png';" />
+    </div>
+    <h1 class="splash-title" data-i18n="dept">Biomedical Engineering</h1>
+    <p class="splash-sub" data-i18n="splashSub">University of Duhok · College of Engineering</p>
+    <button class="splash-enter" id="splash-enter"><span data-i18n="enter">Enter</span> ›</button>
+  </div>
+
+  <!-- ===== Header ===== -->
+  <header class="wos-header" id="header">
+    <div class="logos">
+      <img class="logo logo-uod" src="https://uod.ac/static/images/uod-logo-blue.png" alt="University of Duhok"
+           onerror="this.style.display='none'" />
+      <span class="logo-x">×</span>
+      <img class="logo logo-thm" src="https://www.thm.de/_thm/logos/thm.svg" alt="THM Germany"
+           onerror="this.onerror=null; this.src='https://uod.ac/media/images/logo-thm.width-500.png';" />
+    </div>
+    <div class="header-title" data-i18n="dept">Biomedical&nbsp;Engineering</div>
+    <div class="header-ctrls">
+      <button class="hbtn" id="theme-btn" title="Theme" aria-label="Change theme">🌙</button>
+      <div class="lang-wrap">
+        <button class="hbtn lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false">EN ▾</button>
+        <div class="lang-menu" id="lang-menu" role="menu">
+          <button data-lang="en" role="menuitem">English</button>
+          <button data-lang="ku" role="menuitem">کوردی</button>
+          <button data-lang="ar" role="menuitem">العربية</button>
+        </div>
+      </div>
+      <button class="hbtn recenter-btn" id="recenter" title="Re-center" aria-label="Re-center">⌖</button>
+    </div>
+  </header>
+
+  <!-- ===== Draggable bubble canvas ===== -->
+  <main class="canvas" id="canvas" aria-label="Interactive section canvas">
+    <div class="bubble-field" id="field"></div>
+    <div class="drag-hint" id="hint"><span>✦</span> <em data-i18n="hint">Drag to explore · tap a bubble</em></div>
+  </main>
+
+  <!-- ===== Section view (full-screen app panel) ===== -->
+  <section class="appview" id="overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="appbar">
+      <button class="back-btn" id="overlay-close" aria-label="Back">
+        <span class="chev">‹</span><span data-i18n="back">Back</span>
+      </button>
+      <div class="appbar-title" id="overlay-topbar" data-i18n="dept">Biomedical Engineering</div>
+      <span class="appbar-spacer"></span>
+    </div>
+    <div class="appview-body" id="overlay-body"></div>
+  </section>
+
+  <!-- ===== Staff profile (second full-screen layer) ===== -->
+  <section class="appview profile-appview" id="profile-overlay" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="appbar">
+      <button class="back-btn" id="profile-close" aria-label="Back">
+        <span class="chev">‹</span><span data-i18n="back">Back</span>
+      </button>
+      <div class="appbar-title" data-i18n="staffTitle">Academic Staff</div>
+      <span class="appbar-spacer"></span>
+    </div>
+    <div class="appview-body" id="profile-body"></div>
+  </section>
+
+  <script src="watch.js"></script>
+</body>
+</html>
